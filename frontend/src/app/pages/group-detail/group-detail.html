@@ -1,0 +1,85 @@
+<a routerLink="/groups" class="muted">&larr; All groups</a>
+
+@if (group(); as group) {
+  <h2>{{ group.name }}</h2>
+
+  <section class="card">
+    <h3>Who owes what</h3>
+    @if (balances()?.settlements?.length) {
+      <ul>
+        @for (s of balances()!.settlements; track $index) {
+          <li>
+            <strong>{{ s.from }}</strong> pays <strong>{{ s.to }}</strong>
+            {{ s.amount | currency: 'EUR' }}
+          </li>
+        }
+      </ul>
+    } @else {
+      <p class="muted">Everyone is even.</p>
+    }
+  </section>
+
+  <section class="card">
+    <h3>Add expense</h3>
+    <form (ngSubmit)="addExpense()" class="expense-form">
+      <div class="row">
+        <input name="description" placeholder="What was it?" [(ngModel)]="description" />
+        <input
+          name="amount"
+          type="number"
+          step="0.01"
+          min="0"
+          placeholder="Amount"
+          [(ngModel)]="amount"
+        />
+        <select name="paidBy" [(ngModel)]="paidBy">
+          <option [ngValue]="null" disabled>Paid by</option>
+          @for (m of group.members; track m.id) {
+            <option [ngValue]="m.id">{{ m.username }}</option>
+          }
+        </select>
+      </div>
+      <div class="row">
+        <span class="muted">Split between:</span>
+        @for (m of group.members; track m.id) {
+          <label>
+            <input type="checkbox" [checked]="participants.has(m.id)" (change)="toggle(m.id)" />
+            {{ m.username }}
+          </label>
+        }
+      </div>
+      <button type="submit">Add</button>
+    </form>
+    @if (error()) {
+      <p class="error">{{ error() }}</p>
+    }
+  </section>
+
+  <section class="card">
+    <h3>Expenses</h3>
+    @for (e of expenses(); track e.id) {
+      <div class="expense">
+        <span>{{ e.description }}</span>
+        <span class="muted"
+          >{{ names().get(e.paid_by) }} paid, {{ e.created_at | date: 'd MMM' }}</span
+        >
+        <strong>{{ +e.amount | currency: 'EUR' }}</strong>
+      </div>
+    } @empty {
+      <p class="muted">No expenses yet.</p>
+    }
+  </section>
+
+  <section class="card">
+    <h3>Members</h3>
+    <p>
+      @for (m of group.members; track m.id) {
+        <span class="chip">{{ m.username }}</span>
+      }
+    </p>
+    <form class="row" (ngSubmit)="addMember()">
+      <input name="member" placeholder="Username" [(ngModel)]="newMember" />
+      <button type="submit">Add member</button>
+    </form>
+  </section>
+}

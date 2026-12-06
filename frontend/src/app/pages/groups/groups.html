@@ -1,0 +1,15 @@
+<h2>Your groups</h2>
+
+<form class="card row" (ngSubmit)="create()">
+  <input name="name" placeholder="New group, e.g. Flat 4B" [(ngModel)]="newName" />
+  <button type="submit">Create</button>
+</form>
+
+@for (group of groups(); track group.id) {
+  <a class="card group" [routerLink]="['/groups', group.id]">
+    <strong>{{ group.name }}</strong>
+    <span class="muted">{{ group.members.length }} members</span>
+  </a>
+} @empty {
+  <p class="muted">No groups yet. Create one and add your friends.</p>
+}

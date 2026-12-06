@@ -1,0 +1,9 @@
+<header>
+  <a routerLink="/groups" class="logo">Splitwise Lite</a>
+  @if (api.loggedIn()) {
+    <button class="link" (click)="logout()">Log out</button>
+  }
+</header>
+<main>
+  <router-outlet />
+</main>

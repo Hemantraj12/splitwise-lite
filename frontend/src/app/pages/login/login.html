@@ -1,0 +1,17 @@
+<div class="card">
+  <h2>{{ registering() ? 'Create account' : 'Log in' }}</h2>
+  <form (ngSubmit)="submit()" class="form">
+    <input name="username" placeholder="Username" [(ngModel)]="username" required />
+    <input name="password" type="password" placeholder="Password" [(ngModel)]="password" required />
+    <button type="submit">{{ registering() ? 'Sign up' : 'Log in' }}</button>
+  </form>
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+  <p class="muted">
+    {{ registering() ? 'Already have an account?' : 'New here?' }}
+    <button class="link" (click)="registering.set(!registering())">
+      {{ registering() ? 'Log in' : 'Create an account' }}
+    </button>
+  </p>
+</div>

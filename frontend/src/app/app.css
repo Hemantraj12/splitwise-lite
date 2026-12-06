@@ -1,0 +1,23 @@
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 24px;
+  background: #1f4e79;
+}
+
+.logo {
+  color: white;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+header .link {
+  color: white;
+}
+
+main {
+  max-width: 760px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
